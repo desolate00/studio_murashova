@@ -1,0 +1,386 @@
+<style>
+    .services {
+        --accent: #9b7162;
+        --ink: #342923;
+        --muted: #766b65;
+    }
+
+    .services-intro {
+        animation: servicesFadeUp 0.8s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .services-intro .eyebrow {
+        animation: servicesFadeUp 0.7s ease 0.1s both;
+    }
+
+    .services-intro h1 {
+        animation: servicesFadeUp 0.8s cubic-bezier(.2, .75, .25, 1) 0.2s both;
+    }
+
+    .services-intro > p:last-child {
+        animation: servicesFadeUp 0.8s ease 0.35s both;
+    }
+
+    /* --- БЛОК-МАНИФЕСТ --- */
+    .services-manifesto {
+        grid-column: 1 / -1;
+        max-width: 800px;
+        margin: clamp(2rem, 5vw, 4rem) auto 0;
+        padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+        animation: servicesFadeUp 0.8s ease 0.45s both;
+    }
+
+    /* Цвета для светлой темы */
+    .services-manifesto h2 {
+        margin: 0 0 clamp(1rem, 2.5vw, 1.5rem);
+        color: var(--ink, #342923);
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+
+    .services-manifesto p {
+        margin: 0 0 clamp(1rem, 2vw, 1.25rem);
+        color: var(--muted, #766b65);
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+        line-height: 1.75;
+    }
+
+    /* Переопределение цветов для ТЕМНОЙ темы */
+    [data-theme="dark"] .services-manifesto h2,
+    [data-theme="dark"] .services-manifesto-cta {
+        color: #f5f0ed !important; /* Светлый оттенок для заголовка */
+    }
+
+    [data-theme="dark"] .services-manifesto p {
+        color: #d1c7c3 !important; /* Светло-серый для текста */
+    }
+
+    .services-manifesto-cta {
+        color: var(--ink, #342923) !important;
+        font-weight: 600;
+    }
+
+    /* Кнопка */
+    .services-manifesto .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.5rem;
+        padding: 0.9em 1.8em;
+        border: 1px solid var(--accent, #9b7162);
+        border-radius: 30px;
+        color: #fff;
+        background: var(--accent, #9b7162);
+        font-size: clamp(0.95rem, 2vw, 1.05rem);
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .services-manifesto .button:hover,
+    .services-manifesto .button:active {
+        background: #825a4d;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(50, 35, 28, 0.14);
+    }
+
+    @media (max-width: 600px) {
+        .services-manifesto {
+            text-align: center;
+            padding-inline: 1.25rem;
+        }
+
+        .services-manifesto .eyebrow {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    /* --- СЕТКА И КАРТОЧКИ --- */
+    .services-grid {
+        perspective: 1200px;
+    }
+
+    .service-card {
+        --card-delay: 0ms;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px) scale(.97);
+        transition:
+            opacity .65s ease var(--card-delay),
+            transform .7s cubic-bezier(.2, .75, .25, 1) var(--card-delay),
+            box-shadow .35s ease,
+            border-color .35s ease;
+        will-change: opacity, transform;
+    }
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(255, 255, 255, .38) 48%,
+            transparent 72%
+        );
+        transform: translateX(-110%);
+        transition: transform .8s ease, opacity .3s ease;
+    }
+
+    .service-card.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    .service-card.visible:hover,
+    .service-card.visible:active {
+        transform: translateY(-7px) scale(1.012);
+        box-shadow: 0 18px 42px rgba(50, 35, 28, .13);
+    }
+
+    .service-card.visible:hover::before,
+    .service-card.visible:active::before {
+        opacity: 1;
+        transform: translateX(110%);
+    }
+
+    .service-card h2 {
+        transition: color .25s ease, transform .3s ease;
+    }
+
+    .service-card:hover h2,
+    .service-card:active h2 {
+        color: var(--accent);
+        transform: translateX(3px);
+    }
+
+    .service-card .eyebrow {
+        display: inline-block;
+        transition: color .25s ease, letter-spacing .3s ease;
+    }
+
+    .service-card:hover .eyebrow,
+    .service-card:active .eyebrow {
+        color: var(--accent);
+        letter-spacing: .04em;
+    }
+
+    .service-list li {
+        transition: transform .25s ease, background-color .25s ease;
+    }
+
+    .service-list li:hover,
+    .service-list li:active {
+        transform: translateX(5px);
+        background-color: rgba(155, 113, 98, .07);
+    }
+
+    .service-list li strong {
+        display: inline-block;
+        transition: color .25s ease, transform .25s ease;
+    }
+
+    .service-list li:hover strong,
+    .service-list li:active strong {
+        color: var(--accent);
+        transform: scale(1.04);
+    }
+
+    .consultation-card .price {
+        animation: pricePulse 3s ease-in-out infinite;
+    }
+
+    .consultation-card a {
+        display: inline-block;
+        transition: transform .25s ease, color .25s ease;
+    }
+
+    .consultation-card a:hover,
+    .consultation-card a:active {
+        transform: translateX(5px);
+        color: var(--accent);
+    }
+
+    /* Сноска теперь тоже растягивается на всю ширину сетки */
+    .services-note {
+        grid-column: 1 / -1;
+        margin-top: 1.5rem;
+        animation: servicesFadeUp .8s ease .4s both;
+    }
+
+    @keyframes servicesFadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pricePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+        .service-card { opacity: 1; transform: none; }
+    }
+</style>
+
+<main class="services">
+    <section class="services-intro">
+        <p class="eyebrow">Услуги и цены</p>
+        <h1>Перманентный макияж<br>и удаление</h1>
+        <p>
+            Подберём подходящую процедуру, расскажем о подготовке и ответим на вопросы.
+            <strong>Консультация бесплатна.</strong>
+        </p>
+    </section>
+
+    <section class="services-grid">
+        <article class="service-card">
+            <span class="eyebrow">Перманентный макияж</span>
+            <h2>Брови и губы</h2>
+            <ul class="service-list">
+                <li><span>Перманентный макияж бровей</span><strong>11&nbsp;000 ₽</strong></li>
+                <li><span>Перманентный макияж губ</span><strong>11&nbsp;000 ₽</strong></li>
+            </ul>
+        </article>
+
+        <article class="service-card">
+            <span class="eyebrow">Перманентный макияж</span>
+            <h2>Веки</h2>
+            <ul class="service-list">
+                <li><span>Стрелка классическая</span><strong>12&nbsp;000 ₽</strong></li>
+                <li><span>Стрелка с растушёвкой</span><strong>13&nbsp;000 ₽</strong></li>
+                <li><span>Карандашные стрелки</span><strong>12&nbsp;000 ₽</strong></li>
+                <li><span>Межресничка классическая</span><strong>10&nbsp;000 ₽</strong></li>
+                <li><span>Межресничка с растушёвкой</span><strong>11&nbsp;000 ₽</strong></li>
+            </ul>
+        </article>
+
+        <article class="service-card">
+            <span class="eyebrow">Коррекция и обновление</span>
+            <h2>Поддержание результата</h2>
+            <ul class="service-list">
+                <li><span>Коррекция до 2 месяцев</span><strong>6&nbsp;000 ₽</strong></li>
+                <li>
+                    <span>
+                        Обновление своих работ до 1 года
+                        <small>Брови, губы, межресничка</small>
+                    </span>
+                    <strong>10&nbsp;000 ₽</strong>
+                </li>
+                <li><span>Стрелки классические или карандашные</span><strong>11&nbsp;000 ₽</strong></li>
+                <li><span>Стрелка с растушёвкой</span><strong>12&nbsp;000 ₽</strong></li>
+            </ul>
+        </article>
+
+        <article class="service-card">
+            <span class="eyebrow">Удаление</span>
+            <h2>Лазером</h2>
+            <ul class="service-list">
+                <li><span>Брови</span><strong>3&nbsp;000 ₽</strong></li>
+                <li><span>Губы</span><strong>4&nbsp;000 ₽</strong></li>
+                <li><span>Стрелки</span><strong>5&nbsp;000 ₽</strong></li>
+            </ul>
+        </article>
+
+        <article class="service-card">
+            <span class="eyebrow">Удаление</span>
+            <h2>Ремувером</h2>
+            <ul class="service-list">
+                <li><span>Брови</span><strong>4&nbsp;000 ₽</strong></li>
+                <li><span>Губы</span><strong>5&nbsp;000 ₽</strong></li>
+                <li><span>Стрелки</span><strong>5&nbsp;000 ₽</strong></li>
+            </ul>
+        </article>
+
+        <article class="service-card consultation-card">
+            <span class="eyebrow">Перед процедурой</span>
+            <h2>Бесплатная консультация</h2>
+            <p>Обсудим пожелания, поможем выбрать услугу и ответим на вопросы.</p>
+            <p class="price">Бесплатно</p>
+            <a href="{{ url_for('contacts') }}">Записаться на консультацию →</a>
+        </article>
+
+        <!-- БЛОК-МАНИФЕСТ ПЕРЕНЕСЕН СЮДА -->
+        <div class="services-manifesto">
+            <p class="eyebrow">Почему это того стоит</p>
+            <h2>Идеальный перманент без боли и риска — вы это заслуживаете!</h2>
+
+            <p>
+                Мой перманентный макияж стоит дороже, потому что я гарантирую
+                безупречный результат на каждом этапе. Я отвечаю за каждый нюанс:
+                от тщательной подготовки до финального штриха.
+            </p>
+
+            <p>
+                Слышали истории о неудачном ПМ? Боль, синие брови, неудачная форма,
+                не прижившийся пигмент? В этом виноват не тип вашей кожи, а недостаток
+                опыта мастера. Перманент — это не просто процедура, это долгосрочный
+                результат, с которым вам предстоит жить. Поэтому выбор специалиста —
+                ключевой момент, от которого зависит ваша внешность и уверенность в себе.
+                Исправление ошибок может затянуться на месяцы, а с моим подходом вы
+                гарантированно получаете отличный результат без боли и неприятных
+                последствий.
+            </p>
+
+            <p>
+                Я работаю только с одноразовыми стерильными инструментами, которые
+                вскрываю при вас, и использую пигменты премиум-класса.
+            </p>
+
+            <p class="services-manifesto-cta">
+                Не рискуйте своей красотой! Запишитесь на консультацию уже сегодня —
+                и мы вместе подберём идеальный вариант для вас.
+            </p>
+
+            <a class="button" href="{{ url_for('contacts') }}">Записаться на консультацию</a>
+        </div>
+
+        <p class="services-note">
+            Стоимость указана за процедуру. Если не уверены, какая услуга подойдёт,
+            начните с бесплатной консультации.
+        </p>
+    </section>
+</main>
+
+<script>
+    const cards = document.querySelectorAll(".service-card");
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        cards.forEach((card) => card.classList.add("visible"));
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                const index = [...cards].indexOf(entry.target);
+
+                entry.target.style.setProperty(
+                    "--card-delay",
+                    `${(index % 3) * 100}ms`
+                );
+
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -30px 0px"
+        });
+
+        cards.forEach((card) => observer.observe(card));
+    }
+</script>

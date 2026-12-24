@@ -1,0 +1,140 @@
+<section class="page-intro">
+    <p class="eyebrow">Портфолио</p>
+    <h1>Результаты, которые говорят сами за себя</h1>
+    <p>
+        В этом портфолио — результаты процедур и истории преображений моих клиенток.
+        Каждая работа уникальна: форму и оттенок я подбираю индивидуально,
+        учитывая особенности внешности и пожелания.
+    </p>
+</section>
+
+<section class="section">
+    <div class="gallery-carousel" aria-label="Галерея работ">
+        <button
+            class="gallery-arrow gallery-prev"
+            type="button"
+            aria-label="Предыдущее фото"
+        >
+            &#8592;
+        </button>
+
+        <div class="gallery-viewport">
+            <div class="gallery-track">
+                {% for number in range(1, 12) %}
+                <div class="gallery-slide">
+                    <img
+                        src="{{ url_for('static', filename='image/work-' ~ number ~ '.jpg') }}"
+                        alt="Результат работы — фото {{ '%02d'|format(number) }}"
+                        loading="{{ 'eager' if number == 1 else 'lazy' }}"
+                    >
+                    <span class="gallery-caption">
+                        Работа {{ '%02d'|format(number) }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <button
+            class="gallery-arrow gallery-next"
+            type="button"
+            aria-label="Следующее фото"
+        >
+            &#8594;
+        </button>
+
+        <div class="gallery-dots" aria-label="Выбор фотографии"></div>
+    </div>
+</section>
+
+<script>
+    (() => {
+        const carousel = document.querySelector(".gallery-carousel");
+        if (!carousel) return;
+
+        const track = carousel.querySelector(".gallery-track");
+        const slides = Array.from(
+            carousel.querySelectorAll(".gallery-slide")
+        );
+        const dotsContainer = carousel.querySelector(".gallery-dots");
+        const prevButton = carousel.querySelector(".gallery-prev");
+        const nextButton = carousel.querySelector(".gallery-next");
+        const viewport = carousel.querySelector(".gallery-viewport");
+
+        if (!track || slides.length === 0 || !dotsContainer || !viewport) {
+            return;
+        }
+
+        let current = 0;
+        let startX = 0;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "gallery-dot";
+            dot.setAttribute("aria-label", `Показать фото ${index + 1}`);
+            dot.addEventListener("click", () => showSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(
+            dotsContainer.querySelectorAll(".gallery-dot")
+        );
+
+        function showSlide(index) {
+            current = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${current * 100}%)`;
+
+            dots.forEach((dot, i) => {
+                const isActive = i === current;
+                dot.classList.toggle("is-active", isActive);
+
+                if (isActive) {
+                    dot.setAttribute("aria-current", "true");
+                } else {
+                    dot.removeAttribute("aria-current");
+                }
+            });
+        }
+
+        prevButton?.addEventListener("click", () => {
+            showSlide(current - 1);
+        });
+
+        nextButton?.addEventListener("click", () => {
+            showSlide(current + 1);
+        });
+
+        viewport.addEventListener(
+            "touchstart",
+            (event) => {
+                startX = event.changedTouches[0].clientX;
+            },
+            { passive: true }
+        );
+
+        viewport.addEventListener(
+            "touchend",
+            (event) => {
+                const distance = event.changedTouches[0].clientX - startX;
+
+                if (Math.abs(distance) > 45) {
+                    showSlide(current + (distance < 0 ? 1 : -1));
+                }
+            },
+            { passive: true }
+        );
+
+        carousel.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+                showSlide(current - 1);
+            }
+
+            if (event.key === "ArrowRight") {
+                showSlide(current + 1);
+            }
+        });
+
+        showSlide(0);
+    })();
+</script>

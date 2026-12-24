@@ -1,0 +1,301 @@
+<style>
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .page-intro {
+        animation: fade-up 0.7s ease-out both;
+    }
+
+    .contact-layout .card {
+        animation: fade-up 0.7s ease-out both;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-layout .card:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .contact-layout .card:hover,
+    .contact-layout .card:active {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-map {
+        transition: filter 0.3s ease;
+    }
+
+    .contact-map:hover,
+    .contact-map:active {
+        filter: saturate(1.15);
+    }
+
+    .call-button,
+    .map-link,
+    .social-icon {
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            color 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .call-button:hover,
+    .call-button:active,
+    .map-link:hover,
+    .map-link:active {
+        transform: translateY(-2px);
+    }
+
+    .call-button:active,
+    .social-icon:active {
+        transform: scale(0.96);
+    }
+
+    .social-icon:hover,
+    .social-icon:active {
+        transform: translateY(-3px) scale(1.08);
+    }
+
+    /* MAX */
+    .social-icon.max {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        background: transparent;
+        line-height: 0;
+    }
+
+    .social-icon.max svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .social-icon.max:hover,
+    .social-icon.max:active {
+        background: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
+<section class="page-intro">
+    <p class="eyebrow">Контакты</p>
+    <h1>Буду рада ответить на ваши вопросы</h1>
+    <p>Позвоните, чтобы уточнить стоимость и записаться.</p>
+</section>
+
+<section class="section contact-layout">
+
+    <!-- Казань -->
+    <div class="card">
+        <h2>Студия Наталии Мурашовой — Казань</h2>
+
+        <iframe
+            class="contact-map"
+            src="https://yandex.ru/map-widget/v1/?ll=49.249291%2C55.790610&amp;z=17&amp;pt=49.249291%2C55.790610%2Cpm2rdm"
+            title="Студия Наталии Мурашовой на карте: Казань"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <a
+            class="map-link"
+            href="https://yandex.ru/maps/?ll=49.249291%2C55.790610&amp;z=17&amp;pt=49.249291%2C55.790610%2Cpm2rdm"
+            target="_blank"
+            rel="noopener noreferrer">
+            Открыть в Яндекс Картах
+        </a>
+
+        <div class="contact-details">
+            <p>
+                <strong>Адрес</strong>
+                <span>г. Казань, ул. Азата Аббасова, д. 12</span>
+            </p>
+            <p>
+                <strong>Телефон</strong>
+                <a href="tel:+79170192158">+7 (917) 019-21-58</a>
+            </p>
+        </div>
+
+        <a class="call-button" href="tel:+79170192158">Позвонить</a>
+
+        <div class="social-links" aria-label="Социальные сети">
+            <a class="social-icon vk"
+               href="https://vk.ru/murashova163"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="ВКонтакте">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2Zm3.08 14.22h-1.46c-.55 0-.72-.44-1.71-1.43-.86-.83-1.24-.94-1.46-.94-.3 0-.39.08-.39.5v1.31c0 .36-.12.56-1.09.56-1.61 0-3.4-.98-4.66-2.8-1.9-2.66-2.42-4.67-2.42-5.08 0-.22.08-.43.5-.43h1.46c.37 0 .51.16.65.55.72 2.08 1.93 3.91 2.43 3.91.19 0 .28-.09.28-.58v-2.14c-.06-.98-.57-1.06-.57-1.41 0-.18.15-.36.39-.36h2.3c.31 0 .42.16.42.52v2.89c0 .31.14.42.23.42.19 0 .35-.11.69-.45 1.05-1.17 1.8-2.98 1.8-2.98.1-.22.27-.43.64-.43h1.46c.44 0 .54.22.44.52-.18.84-1.97 3.37-1.97 3.37-.16.26-.22.37 0 .66.16.22.7.68 1.06 1.1.66.75 1.16 1.38 1.3 1.81.13.43-.09.65-.52.65Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon telegram"
+               href="https://t.me/murashova163"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Telegram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.89 8.23-1.97 9.28c-.15.66-.54.82-1.1.51l-3.04-2.24-1.47 1.42c-.16.16-.3.3-.61.3l.22-3.1 5.65-5.1c.25-.22-.06-.35-.39-.13l-6.99 4.4-3.01-.94c-.65-.2-.66-.65.14-.96l11.77-4.54c.54-.2 1.02.13.8 1.1Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon instagram"
+               href="https://www.instagram.com/murashova.pmblog?fqnt=bG5kY3U3eWVia2Jv"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon whatsapp"
+               href="https://wa.me/79170192158"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.2-1.25-6.2-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.06 1.03-1.06 2.5s1.09 2.9 1.24 3.1c.15.2 2.14 3.27 5.18 4.58.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon max"
+               href="https://max.ru/join/rtFfXX49y66d-DByrTxva3I91efqFvu_VxSumCvPr3o"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="MAX">
+                <svg viewBox="0 0 512 512" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="max-gradient-kazan" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#35c8f4"/>
+                            <stop offset="52%" stop-color="#2450e8"/>
+                            <stop offset="100%" stop-color="#a329e8"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="512" height="512" rx="125" fill="url(#max-gradient-kazan)"/>
+                    <path fill="#fff" d="M256 76c-108 0-196 78-196 175 0 41 16 78 43 107l-9 76c-2 17 16 28 31 19l60-38c22 8 46 12 71 12 108 0 196-78 196-176S364 76 256 76Zm0 60c75 0 136 51 136 115s-61 115-136 115c-19 0-37-3-53-10l-51 32 7-63c-24-20-39-46-39-74 0-64 61-115 136-115Z"/>
+                    <circle cx="256" cy="251" r="58" fill="url(#max-gradient-kazan)"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Шумерля -->
+    <div class="card">
+        <h2>Студия Наталии Мурашовой — Шумерля</h2>
+
+        <iframe
+            class="contact-map"
+            src="https://yandex.ru/map-widget/v1/?ll=46.412483%2C55.494186&amp;z=17&amp;pt=46.412483%2C55.494186%2Cpm2rdm"
+            title="Студия Наталии Мурашовой на карте: Шумерля"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+        <a
+            class="map-link"
+            href="https://yandex.ru/maps/?ll=46.412483%2C55.494186&amp;z=17&amp;pt=46.412483%2C55.494186%2Cpm2rdm"
+            target="_blank"
+            rel="noopener noreferrer">
+            Открыть в Яндекс Картах
+        </a>
+
+        <div class="contact-details">
+            <p>
+                <strong>Адрес</strong>
+                <span>г. Шумерля, ул. Щербакова, д. 20</span>
+            </p>
+            <p>
+                <strong>Телефон</strong>
+                <a href="tel:+79170192158">+7 (917) 019-21-58</a>
+            </p>
+        </div>
+
+        <a class="call-button" href="tel:+79170192158">Позвонить</a>
+
+        <div class="social-links" aria-label="Социальные сети">
+            <a class="social-icon vk"
+               href="https://vk.ru/murashova163"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="ВКонтакте">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2Zm3.08 14.22h-1.46c-.55 0-.72-.44-1.71-1.43-.86-.83-1.24-.94-1.46-.94-.3 0-.39.08-.39.5v1.31c0 .36-.12.56-1.09.56-1.61 0-3.4-.98-4.66-2.8-1.9-2.66-2.42-4.67-2.42-5.08 0-.22.08-.43.5-.43h1.46c.37 0 .51.16.65.55.72 2.08 1.93 3.91 2.43 3.91.19 0 .28-.09.28-.58v-2.14c-.06-.98-.57-1.06-.57-1.41 0-.18.15-.36.39-.36h2.3c.31 0 .42.16.42.52v2.89c0 .31.14.42.23.42.19 0 .35-.11.69-.45 1.05-1.17 1.8-2.98 1.8-2.98.1-.22.27-.43.64-.43h1.46c.44 0 .54.22.44.52-.18.84-1.97 3.37-1.97 3.37-.16.26-.22.37 0 .66.16.22.7.68 1.06 1.1.66.75 1.16 1.38 1.3 1.81.13.43-.09.65-.52.65Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon telegram"
+               href="https://t.me/murashova163"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Telegram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.89 8.23-1.97 9.28c-.15.66-.54.82-1.1.51l-3.04-2.24-1.47 1.42c-.16.16-.3.3-.61.3l.22-3.1 5.65-5.1c.25-.22-.06-.35-.39-.13l-6.99 4.4-3.01-.94c-.65-.2-.66-.65.14-.96l11.77-4.54c.54-.2 1.02.13.8 1.1Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon instagram"
+               href="https://www.instagram.com/murashova.pmblog?fqnt=bG5kY3U3eWVia2Jv"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon whatsapp"
+               href="https://wa.me/79170192158"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.2-1.25-6.2-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.9 9.9 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.06 1.03-1.06 2.5s1.09 2.9 1.24 3.1c.15.2 2.14 3.27 5.18 4.58.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/>
+                </svg>
+            </a>
+
+            <a class="social-icon max"
+               href="https://max.ru/join/rtFfXX49y66d-DByrTxva3I91efqFvu_VxSumCvPr3o"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="MAX">
+                <svg viewBox="0 0 512 512" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="max-gradient-shumerlya" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#35c8f4"/>
+                            <stop offset="52%" stop-color="#2450e8"/>
+                            <stop offset="100%" stop-color="#a329e8"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="512" height="512" rx="125" fill="url(#max-gradient-shumerlya)"/>
+                    <path fill="#fff" d="M256 76c-108 0-196 78-196 175 0 41 16 78 43 107l-9 76c-2 17 16 28 31 19l60-38c22 8 46 12 71 12 108 0 196-78 196-176S364 76 256 76Zm0 60c75 0 136 51 136 115s-61 115-136 115c-19 0-37-3-53-10l-51 32 7-63c-24-20-39-46-39-74 0-64 61-115 136-115Z"/>
+                    <circle cx="256" cy="251" r="58" fill="url(#max-gradient-shumerlya)"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Студия перманентного макияжа Наталии Мурашовой в Шумерле">
+    <meta name="theme-color" content="#1c1c1e">
+    <title>{% block title %}Студия Наталии Мурашовой{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root {
+            --nav-panel-bg: #f4f4f5;
+            --nav-color: #141414;
+            --item-bg: #ffffff;
+            --item-border: rgba(0, 0, 0, 0.06);
+            --item-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+            --item-hover-bg: #f8f8f8;
+            --overlay: rgba(0, 0, 0, 0.45);
+            --toggle-bg: #ffffff;
+            --toggle-border: rgba(0, 0, 0, 0.1);
+            --toggle-hover: #f0f0f0;
+            --ny-red: #d7263d;
+            --ny-gold: #e8b931;
+            --ny-green: #1f7a4d;
+            --ny-glow: rgba(232, 185, 49, 0.45);
+            --ny-silver: #c0c8d4;
+            --ny-ice: #a8d8ea;
+            --ny-berry: #8b1a2b;
+            --ny-pine: #0d3b2e;
+            --ny-warm: #f5e6c8;
+            --ny-champagne: #f7e7b4;
+
+            /* Высота шапки для отступов контента */
+            --header-height: 64px;
+        }
+
+        html[data-theme="dark"] {
+            --nav-panel-bg: #1c1c1e;
+            --nav-color: #f2f2f7;
+            --item-bg: #2c2c2e;
+            --item-border: rgba(255, 255, 255, 0.05);
+            --item-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            --item-hover-bg: #3a3a3c;
+            --overlay: rgba(0, 0, 0, 0.65);
+            --toggle-bg: #2c2c2e;
+            --toggle-border: rgba(255, 255, 255, 0.1);
+            --toggle-hover: #3a3a3c;
+            --ny-glow: rgba(232, 185, 49, 0.6);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        /* ===== Плавная прокрутка ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== Canvas-снег ===== */
+        #snow-canvas {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.9;
+            transition: opacity 0.4s ease;
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+            will-change: transform;
+        }
+
+        html[data-theme="dark"] #snow-canvas { opacity: 1; }
+        html:not([data-ny="on"]) #snow-canvas { display: none; }
+
+        /* ===== CSS-fallback снежинки ===== */
+        .css-snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            overflow: hidden;
+            display: none;
+        }
+
+        html[data-ny="on"] .css-snow { display: block; }
+        html:not([data-ny="on"]) .css-snow { display: none !important; }
+
+        .css-snow i {
+            position: absolute;
+            top: -10vh;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0.6) 60%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0.8;
+            will-change: transform;
+            animation-name: css-snow-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            -webkit-animation-name: css-snow-fall;
+            -webkit-animation-timing-function: linear;
+            -webkit-animation-iteration-count: infinite;
+        }
+
+        html[data-theme="dark"] .css-snow i {
+            background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0.85) 60%, transparent 100%);
+        }
+
+        .css-snow i:nth-child(1)  { left: 3%;  width: 4px; height: 4px; animation-duration: 11s; animation-delay: 0s;   -webkit-animation-duration: 11s; -webkit-animation-delay: 0s; }
+        .css-snow i:nth-child(2)  { left: 9%;  width: 6px; height: 6px; animation-duration: 14s; animation-delay: 1s;   -webkit-animation-duration: 14s; -webkit-animation-delay: 1s; }
+        .css-snow i:nth-child(3)  { left: 15%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 2s;   -webkit-animation-duration: 12s; -webkit-animation-delay: 2s; }
+        .css-snow i:nth-child(4)  { left: 21%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: 0.5s; -webkit-animation-duration: 16s; -webkit-animation-delay: 0.5s; }
+        .css-snow i:nth-child(5)  { left: 27%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: 3s;   -webkit-animation-duration: 10s; -webkit-animation-delay: 3s; }
+        .css-snow i:nth-child(6)  { left: 33%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 1.5s; -webkit-animation-duration: 13s; -webkit-animation-delay: 1.5s; }
+        .css-snow i:nth-child(7)  { left: 39%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: 2.5s; -webkit-animation-duration: 15s; -webkit-animation-delay: 2.5s; }
+        .css-snow i:nth-child(8)  { left: 45%; width: 7px; height: 7px; animation-duration: 17s; animation-delay: 0s;   -webkit-animation-duration: 17s; -webkit-animation-delay: 0s; }
+        .css-snow i:nth-child(9)  { left: 51%; width: 4px; height: 4px; animation-duration: 11s; animation-delay: 3.5s; -webkit-animation-duration: 11s; -webkit-animation-delay: 3.5s; }
+        .css-snow i:nth-child(10) { left: 57%; width: 6px; height: 6px; animation-duration: 14s; animation-delay: 1s;   -webkit-animation-duration: 14s; -webkit-animation-delay: 1s; }
+        .css-snow i:nth-child(11) { left: 63%; width: 5px; height: 5px; animation-duration: 12s; animation-delay: 2s;   -webkit-animation-duration: 12s; -webkit-animation-delay: 2s; }
+        .css-snow i:nth-child(12) { left: 69%; width: 7px; height: 7px; animation-duration: 16s; animation-delay: 0.5s; -webkit-animation-duration: 16s; -webkit-animation-delay: 0.5s; }
+        .css-snow i:nth-child(13) { left: 75%; width: 4px; height: 4px; animation-duration: 10s; animation-delay: 3s;   -webkit-animation-duration: 10s; -webkit-animation-delay: 3s; }
+        .css-snow i:nth-child(14) { left: 81%; width: 6px; height: 6px; animation-duration: 13s; animation-delay: 1.5s; -webkit-animation-duration: 13s; -webkit-animation-delay: 1.5s; }
+        .css-snow i:nth-child(15) { left: 87%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: 2.5s; -webkit-animation-duration: 15s; -webkit-animation-delay: 2.5s; }
+        .css-snow i:nth-child(16) { left: 93%; width: 7px; height: 7px; animation-duration: 17s; animation-delay: 0s;   -webkit-animation-duration: 17s; -webkit-animation-delay: 0s; }
+        .css-snow i:nth-child(17) { left: 6%;  width: 5px; height: 5px; animation-duration: 18s; animation-delay: 4s;   -webkit-animation-duration: 18s; -webkit-animation-delay: 4s; }
+        .css-snow i:nth-child(18) { left: 42%; width: 6px; height: 6px; animation-duration: 19s; animation-delay: 5s;   -webkit-animation-duration: 19s; -webkit-animation-delay: 5s; }
+
+        @keyframes css-snow-fall {
+            0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.9; }
+            100% { transform: translate3d(30px, 110vh, 0) rotate(360deg); opacity: 0.7; }
+        }
+
+        @-webkit-keyframes css-snow-fall {
+            0%   { -webkit-transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.9; }
+            100% { -webkit-transform: translate3d(30px, 110vh, 0) rotate(360deg); opacity: 0.7; }
+        }
+
+        /* ===== Волшебное ambient-свечение фона ===== */
+        html[data-ny="on"] body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(215, 38, 61, 0.07) 0%, transparent 48%),
+                radial-gradient(ellipse at 88% 22%, rgba(31, 122, 77, 0.07) 0%, transparent 48%),
+                radial-gradient(ellipse at 45% 85%, rgba(232, 185, 49, 0.06) 0%, transparent 52%),
+                radial-gradient(ellipse at 75% 8%, rgba(168, 216, 234, 0.05) 0%, transparent 42%),
+                radial-gradient(ellipse at 5% 70%, rgba(139, 26, 43, 0.04) 0%, transparent 45%);
+            animation: ny-ambient-shift 20s ease-in-out infinite alternate;
+            -webkit-animation: ny-ambient-shift 20s ease-in-out infinite alternate;
+        }
+
+        html[data-ny="on"][data-theme="dark"] body::before {
+            background:
+                radial-gradient(ellipse at 12% 18%, rgba(215, 38, 61, 0.14) 0%, transparent 48%),
+                radial-gradient(ellipse at 88% 22%, rgba(31, 122, 77, 0.12) 0%, transparent 48%),
+                radial-gradient(ellipse at 45% 85%, rgba(232, 185, 49, 0.11) 0%, transparent 52%),
+                radial-gradient(ellipse at 75% 8%, rgba(168, 216, 234, 0.07) 0%, transparent 42%),
+                radial-gradient(ellipse at 5% 70%, rgba(139, 26, 43, 0.08) 0%, transparent 45%);
+        }
+
+        /* Второй слой — мерцающие искорки на фоне */
+        html[data-ny="on"] body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 60%, rgba(232,185,49,0.4) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 75%, rgba(168,216,234,0.4) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 85% 35%, rgba(232,185,49,0.35) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.35) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 60% 50%, rgba(215,38,61,0.25) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.3) 0%, transparent 100%);
+            background-size: 100% 100%;
+            animation: bg-stars-twinkle 4s ease-in-out infinite alternate;
+            -webkit-animation: bg-stars-twinkle 4s ease-in-out infinite alternate;
+            opacity: 0.7;
+        }
+
+        html[data-ny="on"][data-theme="dark"] body::after {
+            opacity: 1;
+            background-image:
+                radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+                radial-gradient(1px 1px at 30% 60%, rgba(232,185,49,0.6) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+                radial-gradient(1px 1px at 70% 75%, rgba(168,216,234,0.6) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 85% 35%, rgba(232,185,49,0.55) 0%, transparent 100%),
+                radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 60% 50%, rgba(215,38,61,0.4) 0%, transparent 100%),
+                radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5) 0%, transparent 100%);
+        }
+
+        @keyframes ny-ambient-shift {
+            0%   { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50%  { transform: scale(1.1) rotate(1.5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-1.5deg); opacity: 0.85; }
+        }
+
+        @-webkit-keyframes ny-ambient-shift {
+            0%   { -webkit-transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50%  { -webkit-transform: scale(1.1) rotate(1.5deg); opacity: 1; }
+            100% { -webkit-transform: scale(1) rotate(-1.5deg); opacity: 0.85; }
+        }
+
+        @keyframes bg-stars-twinkle {
+            0%   { opacity: 0.4; }
+            100% { opacity: 0.9; }
+        }
+
+        @-webkit-keyframes bg-stars-twinkle {
+            0%   { opacity: 0.4; }
+            100% { opacity: 0.9; }
+        }
+
+        /* ===== ФИКСИРОВАННАЯ ШАПКА ===== */
+        .site-header {
+            position: fixed; /* Жестко фиксируем */
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            min-height: var(--header-height);
+            background: var(--nav-panel-bg);
+            -webkit-backdrop-filter: saturate(180%) blur(12px);
+            backdrop-filter: saturate(180%) blur(12px);
+            transition: box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        /* Отступ для main, чтобы контент не прятался под шапкой */
+        main {
+            padding-top: var(--header-height);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Тень появляется при прокрутке */
+        .site-header.is-scrolled {
+            box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+        }
+        html[data-theme="dark"] .site-header.is-scrolled {
+            box-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .site-header::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--ny-green) 8%,
+                var(--ny-gold) 20%,
+                var(--ny-red) 35%,
+                var(--ny-ice) 45%,
+                var(--ny-gold) 55%,
+                var(--ny-red) 65%,
+                var(--ny-green) 78%,
+                var(--ny-gold) 88%,
+                transparent 100%);
+            opacity: 0.75;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+            background-size: 200% 100%;
+            animation: garland-shimmer 6s linear infinite;
+            -webkit-animation: garland-shimmer 6s linear infinite;
+            filter: blur(0.3px);
+        }
+
+        html:not([data-ny="on"]) .site-header::after {
+            opacity: 0;
+            animation: none;
+        }
+
+        @keyframes garland-shimmer {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @-webkit-keyframes garland-shimmer {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .garland {
+            position: absolute;
+            top: 3px; left: 0; right: 0;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.3s ease;
+        }
+
+        html:not([data-ny="on"]) .garland {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .garland span {
+            position: relative;
+            width: 10px;
+            height: 12px;
+            margin-top: -4px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            background: var(--ny-gold);
+            box-shadow: 0 0 8px 3px var(--ny-glow);
+            animation: bulb-twinkle 2.4s ease-in-out infinite;
+            -webkit-animation: bulb-twinkle 2.4s ease-in-out infinite;
+            will-change: transform, opacity;
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .garland span::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 4px;
+            background: #888;
+            border-radius: 1px 1px 0 0;
+        }
+
+        .garland span::after {
+            content: "";
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            width: 3px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 50%;
+            filter: blur(0.5px);
+        }
+
+        .garland span:nth-child(4n+1) {
+            background: var(--ny-red);
+            box-shadow: 0 0 8px 3px rgba(215, 38, 61, 0.55);
+            animation-delay: 0s;
+            -webkit-animation-delay: 0s;
+        }
+        .garland span:nth-child(4n+2) {
+            background: var(--ny-gold);
+            box-shadow: 0 0 8px 3px rgba(232, 185, 49, 0.55);
+            animation-delay: 0.4s;
+            -webkit-animation-delay: 0.4s;
+        }
+        .garland span:nth-child(4n+3) {
+            background: var(--ny-green);
+            box-shadow: 0 0 8px 3px rgba(31, 122, 77, 0.55);
+            animation-delay: 0.8s;
+            -webkit-animation-delay: 0.8s;
+        }
+        .garland span:nth-child(4n+4) {
+            background: var(--ny-ice);
+            box-shadow: 0 0 8px 3px rgba(168, 216, 234, 0.55);
+            animation-delay: 1.2s;
+            -webkit-animation-delay: 1.2s;
+        }
+
+        @keyframes bulb-twinkle {
+            0%, 100% { opacity: 0.35; transform: scale(0.85) translateZ(0); }
+            50%      { opacity: 1;    transform: scale(1.15) translateZ(0); }
+        }
+
+        @-webkit-keyframes bulb-twinkle {
+            0%, 100% { opacity: 0.35; -webkit-transform: scale(0.85) translateZ(0); }
+            50%      { opacity: 1;    -webkit-transform: scale(1.15) translateZ(0); }
+        }
+
+        /* ===== Логотип ===== */
+        .brand-logo { transition: filter 0.3s ease, transform 0.3s ease; }
+
+        html[data-ny="on"] .brand-logo:hover {
+            filter: drop-shadow(0 0 10px var(--ny-glow)) drop-shadow(0 0 22px rgba(215, 38, 61, 0.35));
+            transform: rotate(-2deg) scale(1.03);
+        }
+
+        /* ===== Меню ===== */
+        .menu-toggle {
+            position: absolute !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--overlay);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+            z-index: 9990;
+        }
+
+        @supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+            .menu-overlay {
+                -webkit-backdrop-filter: blur(2px);
+                backdrop-filter: blur(2px);
+            }
+        }
+
+        .main-nav {
+            position: fixed;
+            top: 0; right: 0;
+            width: 320px;
+            max-width: 86vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 5rem 1.25rem 2rem;
+            background: var(--nav-panel-bg);
+            color: var(--nav-color);
+            border-left: 1px solid var(--item-border);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 0;
+            transform: translateX(100%) translateZ(0);
+            -webkit-transform: translateX(100%) translateZ(0);
+            visibility: hidden;
+            opacity: 0;
+            transition:
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease,
+                visibility 0s linear 0.4s;
+            z-index: 9999;
+            will-change: transform;
+        }
+
+        /* Новогодний фон меню */
+        html[data-ny="on"] .main-nav {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(215, 38, 61, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(31, 122, 77, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(232, 185, 49, 0.05) 0%, transparent 40%);
+        }
+
+        html[data-ny="on"][data-theme="dark"] .main-nav {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(215, 38, 61, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(31, 122, 77, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(232, 185, 49, 0.1) 0%, transparent 40%);
+        }
+
+        /* Ледяная кромка слева у меню в НГ-режиме */
+        html[data-ny="on"] .main-nav::before {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; left: 0;
+            width: 3px;
+            background: linear-gradient(180deg,
+                var(--ny-ice) 0%,
+                var(--ny-gold) 25%,
+                var(--ny-red) 50%,
+                var(--ny-green) 75%,
+                var(--ny-ice) 100%);
+            opacity: 0.7;
+            filter: blur(0.4px);
+            animation: edge-shimmer 4s ease-in-out infinite;
+            -webkit-animation: edge-shimmer 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes edge-shimmer {
+            0%, 100% { opacity: 0.45; }
+            50%      { opacity: 0.85; }
+        }
+
+        @-webkit-keyframes edge-shimmer {
+            0%, 100% { opacity: 0.45; }
+            50%      { opacity: 0.85; }
+        }
+
+        @supports not (height: 100dvh) {
+            .main-nav { height: 100vh; }
+        }
+
+        .main-nav a {
+            position: relative;
+            display: block;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            color: inherit;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            background: var(--item-bg);
+            border: 1px solid var(--item-border);
+            box-shadow: var(--item-shadow);
+            transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+        }
+
+        /* Новогодние блики на ссылках */
+        html[data-ny="on"] .main-nav a::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(232, 185, 49, 0.1) 40%,
+                rgba(232, 185, 49, 0.18) 50%,
+                rgba(232, 185, 49, 0.1) 60%,
+                transparent 100%);
+            pointer-events: none;
+            animation: nav-shimmer 4s ease-in-out infinite;
+            -webkit-animation: nav-shimmer 4s ease-in-out infinite;
+        }
+
+        html[data-ny="on"] .main-nav a:nth-child(2)::before { animation-delay: 0.5s; -webkit-animation-delay: 0.5s; }
+        html[data-ny="on"] .main-nav a:nth-child(3)::before { animation-delay: 1s; -webkit-animation-delay: 1s; }
+        html[data-ny="on"] .main-nav a:nth-child(4)::before { animation-delay: 1.5s; -webkit-animation-delay: 1.5s; }
+        html[data-ny="on"] .main-nav a:nth-child(5)::before { animation-delay: 2s; -webkit-animation-delay: 2s; }
+        html[data-ny="on"] .main-nav a:nth-child(6)::before { animation-delay: 2.5s; -webkit-animation-delay: 2.5s; }
+        html[data-ny="on"] .main-nav a:nth-child(7)::before { animation-delay: 3s; -webkit-animation-delay: 3s; }
+
+        @keyframes nav-shimmer {
+            0%   { left: -100%; }
+            50%  { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        @-webkit-keyframes nav-shimmer {
+            0%   { left: -100%; }
+            50%  { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            background: var(--item-hover-bg);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        html[data-ny="on"] .main-nav a:hover,
+        html[data-ny="on"] .main-nav a:focus-visible {
+            box-shadow: 0 2px 14px rgba(232, 185, 49, 0.18), var(--item-shadow);
+            border-color: rgba(232, 185, 49, 0.3);
+        }
+
+        .main-nav a:active { transform: translateY(0); }
+        .main-nav .ny-toggle { margin-top: auto; }
+
+        .menu-toggle:checked ~ .main-nav {
+            transform: translateX(0) translateZ(0);
+            -webkit-transform: translateX(0) translateZ(0);
+            visibility: visible;
+            opacity: 1;
+            transition:
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease,
+                visibility 0s linear 0s;
+        }
+
+        .menu-toggle:checked ~ .menu-overlay {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition: opacity 0.3s ease, visibility 0s linear 0s;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            position: relative;
+            z-index: 10000;
+        }
+
+        .menu-button {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            width: 46px;
+            height: 46px;
+            padding: 11px;
+            cursor: pointer;
+            border-radius: 0.6rem;
+            background: transparent;
+            transition: background 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-button:hover,
+        .menu-button:focus-visible {
+            background: var(--toggle-hover);
+            outline: none;
+        }
+
+        .menu-button span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+            transform-origin: center;
+            will-change: transform, opacity;
+        }
+
+        .menu-toggle:checked ~ .header-actions .menu-button span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .menu-toggle:checked ~ .header-actions .menu-button span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.2);
+        }
+        .menu-toggle:checked ~ .header-actions .menu-button span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border: none;
+            border-radius: 0.6rem;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .theme-toggle:hover,
+        .theme-toggle:focus-visible {
+            background: var(--toggle-hover);
+            outline: none;
+        }
+
+        .theme-toggle:active { transform: scale(0.96); }
+
+        .theme-toggle-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.4rem;
+            height: 1.4rem;
+            position: relative;
+        }
+
+        .theme-toggle-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.25s ease, transform 0.35s ease;
+        }
+
+        .theme-toggle-icon .icon-sun {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+        .theme-toggle-icon .icon-moon {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.6);
+        }
+        html[data-theme="dark"] .theme-toggle-icon .icon-sun {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.6);
+        }
+        html[data-theme="dark"] .theme-toggle-icon .icon-moon {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        /* ===== Кнопка НГ темы ===== */
+        .ny-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid var(--toggle-border);
+            border-radius: 0.75rem;
+            background: var(--toggle-bg);
+            color: inherit;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: var(--item-shadow);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        html[data-ny="on"] .ny-toggle {
+            border-color: rgba(232, 185, 49, 0.35);
+            box-shadow: 0 0 14px rgba(232, 185, 49, 0.12), var(--item-shadow);
+        }
+
+        html[data-ny="on"] .ny-toggle::before {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(232, 185, 49, 0.07) 60deg,
+                transparent 120deg,
+                rgba(215, 38, 61, 0.06) 180deg,
+                transparent 240deg,
+                rgba(31, 122, 77, 0.06) 300deg,
+                transparent 360deg
+            );
+            animation: ny-toggle-glow 6s linear infinite;
+            -webkit-animation: ny-toggle-glow 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ny-toggle-glow {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @-webkit-keyframes ny-toggle-glow {
+            0%   { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+
+        .ny-toggle:hover,
+        .ny-toggle:focus-visible {
+            background: var(--toggle-hover);
+            border-color: var(--toggle-border);
+            outline: none;
+            transform: translateY(-1px);
+        }
+        .ny-toggle:active { transform: translateY(0) scale(0.99); }
+
+        .ny-toggle-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.5rem;
+            height: 1.5rem;
+            flex: 0 0 auto;
+            color: var(--ny-gold);
+            transition: transform 0.35s ease, opacity 0.3s ease;
+        }
+
+        .ny-toggle-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        html[data-ny="on"] .ny-toggle-icon {
+            animation: flake-spin 6s linear infinite;
+            -webkit-animation: flake-spin 6s linear infinite;
+            will-change: transform;
+        }
+
+        .ny-toggle-text {
+            line-height: 1.2;
+            white-space: nowrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ny-toggle-state {
+            margin-left: auto;
+            width: 0.6rem;
+            height: 0.6rem;
+            border-radius: 50%;
+            background: var(--toggle-border);
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+            flex: 0 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        html[data-ny="on"] .ny-toggle-state {
+            background: var(--ny-gold);
+            box-shadow: 0 0 6px 2px var(--ny-glow);
+            animation: state-pulse 2s ease-in-out infinite;
+            -webkit-animation: state-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes state-pulse {
+            0%, 100% { box-shadow: 0 0 6px 2px var(--ny-glow); }
+            50%      { box-shadow: 0 0 12px 5px var(--ny-glow); }
+        }
+
+        @-webkit-keyframes state-pulse {
+            0%, 100% { box-shadow: 0 0 6px 2px var(--ny-glow); }
+            50%      { box-shadow: 0 0 12px 5px var(--ny-glow); }
+        }
+
+        @keyframes flake-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        @-webkit-keyframes flake-spin {
+            from { -webkit-transform: rotate(0deg); }
+            to   { -webkit-transform: rotate(360deg); }
+        }
+
+        /* ===== Новогодние узоры под шапкой ===== */
+        html[data-ny="on"] .site-header::before {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background:
+                radial-gradient(circle 3px at 10% 50%, var(--ny-gold) 40%, transparent 40%),
+                radial-gradient(circle 3px at 25% 50%, var(--ny-red) 40%, transparent 40%),
+                radial-gradient(circle 3px at 40% 50%, var(--ny-green) 40%, transparent 40%),
+                radial-gradient(circle 3px at 55% 50%, var(--ny-ice) 40%, transparent 40%),
+                radial-gradient(circle 3px at 70% 50%, var(--ny-gold) 40%, transparent 40%),
+                radial-gradient(circle 3px at 85% 50%, var(--ny-red) 40%, transparent 40%),
+                radial-gradient(circle 3px at 95% 50%, var(--ny-green) 40%, transparent 40%);
+            background-size: 100% 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: dots-twinkle 3s ease-in-out infinite;
+            -webkit-animation: dots-twinkle 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        html[data-ny="on"] .site-header::before {
+            opacity: 0.45;
+        }
+
+        @keyframes dots-twinkle {
+            0%, 100% { opacity: 0.3; }
+            50%      { opacity: 0.65; }
+        }
+
+        @-webkit-keyframes dots-twinkle {
+            0%, 100% { opacity: 0.3; }
+            50%      { opacity: 0.65; }
+        }
+
+        /* ===== Снежинка-звёздочка у лого ===== */
+        html[data-ny="on"] .site-header .brand {
+            position: relative;
+        }
+
+        html[data-ny="on"] .site-header .brand::after {
+            content: "✦";
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            font-size: 13px;
+            color: var(--ny-gold);
+            opacity: 0.7;
+            animation: star-pop 3s ease-in-out infinite;
+            -webkit-animation: star-pop 3s ease-in-out infinite;
+            pointer-events: none;
+            text-shadow: 0 0 6px var(--ny-glow);
+        }
+
+        @keyframes star-pop {
+            0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+            50%      { opacity: 0.9; transform: scale(1.15) rotate(20deg); }
+        }
+
+        @-webkit-keyframes star-pop {
+            0%, 100% { opacity: 0.3; -webkit-transform: scale(0.8) rotate(0deg); }
+            50%      { opacity: 0.9; -webkit-transform: scale(1.15) rotate(20deg); }
+        }
+
+        /* ===== Футер — новогоднее оформление ===== */
+        html[data-ny="on"] .site-footer {
+            position: relative;
+            border-top: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        html[data-ny="on"] .site-footer::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                var(--ny-green) 15%,
+                var(--ny-gold) 35%,
+                var(--ny-red) 50%,
+                var(--ny-gold) 65%,
+                var(--ny-green) 85%,
+                transparent 100%);
+            opacity: 0.65;
+            animation: footer-shimmer 5s linear infinite;
+            -webkit-animation: footer-shimmer 5s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes footer-shimmer {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @-webkit-keyframes footer-shimmer {
+            0%   { background-position: 0% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* ===== Основной контент — нижнее сияние ===== */
+        html[data-ny="on"] main {
+            position: relative;
+            z-index: 1;
+        }
+
+        html[data-ny="on"] main::before {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30vh;
+            pointer-events: none;
+            z-index: 0;
+            background: linear-gradient(to top,
+                rgba(31, 122, 77, 0.035) 0%,
+                rgba(31, 122, 77, 0.012) 40%,
+                transparent 100%);
+        }
+
+        html[data-ny="on"][data-theme="dark"] main::before {
+            background: linear-gradient(to top,
+                rgba(31, 122, 77, 0.07) 0%,
+                rgba(31, 122, 77, 0.025) 40%,
+                transparent 100%);
+        }
+
+        /* ===== Хлопья-искры (CSS, поверх canvas) ===== */
+        .ny-sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+            display: none;
+        }
+
+        html[data-ny="on"] .ny-sparkles { display: block; }
+
+        .ny-sparkles span {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--ny-gold);
+            box-shadow: 0 0 6px 2px rgba(232, 185, 49, 0.5);
+            opacity: 0;
+            animation: sparkle-float 8s ease-in-out infinite;
+            -webkit-animation: sparkle-float 8s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        .ny-sparkles span:nth-child(1)  { left: 8%;  top: 70%; animation-delay: 0s;   background: var(--ny-gold); }
+        .ny-sparkles span:nth-child(2)  { left: 22%; top: 40%; animation-delay: 1.2s; background: var(--ny-red);  box-shadow: 0 0 6px 2px rgba(215,38,61,0.5); }
+        .ny-sparkles span:nth-child(3)  { left: 38%; top: 80%; animation-delay: 2.5s; background: var(--ny-ice);  box-shadow: 0 0 6px 2px rgba(168,216,234,0.5); }
+        .ny-sparkles span:nth-child(4)  { left: 52%; top: 55%; animation-delay: 0.8s; background: var(--ny-gold); }
+        .ny-sparkles span:nth-child(5)  { left: 67%; top: 25%; animation-delay: 3.2s; background: var(--ny-green); box-shadow: 0 0 6px 2px rgba(31,122,77,0.5); }
+        .ny-sparkles span:nth-child(6)  { left: 78%; top: 65%; animation-delay: 1.8s; background: var(--ny-red); }
+        .ny-sparkles span:nth-child(7)  { left: 90%; top: 45%; animation-delay: 4s;   background: var(--ny-ice); }
+        .ny-sparkles span:nth-child(8)  { left: 15%; top: 15%; animation-delay: 2.2s; background: var(--ny-gold); }
+        .ny-sparkles span:nth-child(9)  { left: 60%; top: 90%; animation-delay: 5s;   background: var(--ny-green); }
+        .ny-sparkles span:nth-child(10) { left: 84%; top: 12%; animation-delay: 3.6s; background: var(--ny-gold); }
+
+        @keyframes sparkle-float {
+            0%   { transform: translateY(0) scale(0.3); opacity: 0; }
+            20%  { opacity: 0.9; transform: translateY(-8px) scale(1); }
+            60%  { opacity: 0.7; transform: translateY(-24px) scale(0.8); }
+            100% { transform: translateY(-50px) scale(0.2); opacity: 0; }
+        }
+
+        @-webkit-keyframes sparkle-float {
+            0%   { -webkit-transform: translateY(0) scale(0.3); opacity: 0; }
+            20%  { opacity: 0.9; -webkit-transform: translateY(-8px) scale(1); }
+            60%  { opacity: 0.7; -webkit-transform: translateY(-24px) scale(0.8); }
+            100% { -webkit-transform: translateY(-50px) scale(0.2); opacity: 0; }
+        }
+
+        /* ===== Ледяная кайма по краям экрана ===== */
+        html[data-ny="on"] .ny-frame {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            display: none;
+        }
+
+        html[data-ny="on"] .ny-frame { display: block; }
+
+        .ny-frame::before,
+        .ny-frame::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(168, 216, 234, 0.25) 20%,
+                rgba(232, 185, 49, 0.35) 50%,
+                rgba(168, 216, 234, 0.25) 80%,
+                transparent 100%);
+            opacity: 0.6;
+            animation: frame-glow 5s ease-in-out infinite;
+            -webkit-animation: frame-glow 5s ease-in-out infinite;
+        }
+
+        .ny-frame::before { top: 0; }
+        .ny-frame::after  { bottom: 0; }
+
+        @keyframes frame-glow {
+            0%, 100% { opacity: 0.35; }
+            50%      { opacity: 0.75; }
+        }
+
+        @-webkit-keyframes frame-glow {
+            0%, 100% { opacity: 0.35; }
+            50%      { opacity: 0.75; }
+        }
+
+        /* ===== Праздничная еловая веточка в футере (декор) ===== */
+        html[data-ny="on"] .site-footer::after {
+            content: "❄";
+            position: absolute;
+            right: 12px;
+            bottom: 8px;
+            font-size: 14px;
+            color: var(--ny-ice);
+            opacity: 0.5;
+            text-shadow: 0 0 6px rgba(168, 216, 234, 0.6);
+            animation: footer-flake 6s ease-in-out infinite;
+            -webkit-animation: footer-flake 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes footer-flake {
+            0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.35; }
+            50%      { transform: rotate(180deg) scale(1.2); opacity: 0.7; }
+        }
+
+        @-webkit-keyframes footer-flake {
+            0%, 100% { -webkit-transform: rotate(0deg) scale(1); opacity: 0.35; }
+            50%      { -webkit-transform: rotate(180deg) scale(1.2); opacity: 0.7; }
+        }
+
+        /* ===== Адаптив ===== */
+        @media (min-width: 900px) {
+            .menu-button, .menu-overlay { display: none !important; }
+            .main-nav {
+                position: static;
+                transform: none;
+                -webkit-transform: none;
+                height: auto;
+                width: auto;
+                max-width: none;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0;
+                background: transparent;
+                border-left: none;
+                box-shadow: none;
+                overflow: visible;
+                z-index: auto;
+                visibility: visible;
+                opacity: 1;
+                transition: none;
+                will-change: auto;
+                background-image: none !important;
+            }
+            html[data-ny="on"] .main-nav::before {
+                display: none;
+            }
+            .main-nav a {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0.5rem 0.8rem;
+                border-radius: 0.5rem;
+                font-size: 1rem;
+            }
+            .main-nav a::before {
+                display: none;
+            }
+            .main-nav a:hover,
+            .main-nav a:focus-visible {
+                background: var(--toggle-hover);
+                transform: none;
+            }
+            html[data-ny="on"] .main-nav a:hover {
+                box-shadow: none;
+                border-color: transparent;
+            }
+            .main-nav .ny-toggle {
+                width: auto;
+                margin-top: 0;
+                margin-left: 0.5rem;
+                padding: 0.5rem 0.9rem;
+                font-size: 0.95rem;
+                box-shadow: none;
+                border-color: transparent;
+                background: transparent;
+            }
+            .main-nav .ny-toggle:hover {
+                border-color: transparent;
+                background: var(--toggle-hover);
+            }
+            .ny-toggle-text { white-space: normal; }
+            .header-actions { gap: 0.25rem; }
+        }
+
+        /* Анимации не отключаем через prefers-reduced-motion. */
+    </style>
+</head>
+<body>
+    <!-- Canvas-снег -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- CSS-снежинки (fallback для Android) -->
+    <div class="css-snow" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <!-- Дополнительные искры (CSS) -->
+    <div class="ny-sparkles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Ледяная рамка -->
+    <div class="ny-frame" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+        <div class="garland" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <a class="brand" href="{{ url_for('index') }}" aria-label="На главную">
+            <img
+                class="brand-logo"
+                src="{{ url_for('static', filename='image/logon4.png') }}"
+                alt="Логотип студии Наталии Мурашовой"
+            >
+        </a>
+
+        <input class="menu-toggle" type="checkbox" id="menu-toggle">
+
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="true">
+                <span class="theme-toggle-icon" aria-hidden="true">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                        <path d="M4.93 4.93l1.41 1.41"></path>
+                        <path d="M17.66 17.66l1.41 1.41"></path>
+                        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                        <path d="M6.34 17.66l-1.41 1.41"></path>
+                        <path d="M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+                    </svg>
+                </span>
+            </button>
+
+            <label class="menu-button" for="menu-toggle" aria-label="Открыть меню" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </label>
+        </div>
+
+        <div class="menu-overlay" data-close-menu></div>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="#services">Услуги и цены</a>
+            <a href="#info">Подготовка</a>
+            <a href="#works">Работы</a>
+            <a href="#cosmetics">Моя косметика</a>
+            <a href="#about">Курсы</a>
+            <a href="#contacts">Контакты</a>
+
+            <button class="ny-toggle" type="button" aria-label="Выключить новогоднее оформление" aria-pressed="true">
+                <span class="ny-toggle-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+                        <line x1="8" y1="4" x2="8" y2="6"></line>
+                        <line x1="16" y1="4" x2="16" y2="6"></line>
+                        <line x1="8" y1="18" x2="8" y2="20"></line>
+                        <line x1="16" y1="18" x2="16" y2="20"></line>
+                        <line x1="4" y1="8" x2="6" y2="8"></line>
+                        <line x1="4" y1="16" x2="6" y2="16"></line>
+                        <line x1="18" y1="8" x2="20" y2="8"></line>
+                        <line x1="18" y1="16" x2="20" y2="16"></line>
+                    </svg>
+                </span>
+                <span class="ny-toggle-text">Новогодняя тема</span>
+                <span class="ny-toggle-state" aria-hidden="true"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <strong>Студия Наталии Мурашовой</strong>
+            <p>г. Казань, ул. Азата Аббасова, д. 12</p>
+            <p>г. Шумерля, ул. Щербакова, д. 20</p>
+        </div>
+        <a href="tel:+79170192158">+7 (917) 019-21-58</a>
+        <p class="copyright">Наталия Мурашова</p>
+    </footer>
+
+    <script>
+    // === Тема ===
+    (() => {
+        const root = document.documentElement;
+        const button = document.querySelector(".theme-toggle");
+        if (!button) return;
+
+        const STORAGE_KEY = "site-theme-v3";
+
+        function applyTheme(theme) {
+            const isDark = theme === "dark";
+            if (isDark) root.setAttribute("data-theme", "dark");
+            else root.removeAttribute("data-theme");
+            button.setAttribute("aria-pressed", String(isDark));
+            button.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", isDark ? "#1c1c1e" : "#f4f4f5");
+        }
+
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+
+        button.addEventListener("click", () => {
+            const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            try { localStorage.setItem(STORAGE_KEY, nextTheme); } catch (e) {}
+        });
+    })();
+
+    // === Новогодняя тема ===
+    (() => {
+        const root = document.documentElement;
+        const button = document.querySelector(".ny-toggle");
+        const text = button ? button.querySelector(".ny-toggle-text") : null;
+        if (!button) return;
+
+        const DEFAULT_NY = false;
+
+        function applyNy(on) {
+            if (on) root.setAttribute("data-ny", "on");
+            else root.removeAttribute("data-ny");
+            button.setAttribute("aria-pressed", String(on));
+            button.setAttribute("aria-label", on ? "Выключить новогоднее оформление" : "Включить новогоднее оформление");
+            if (text) text.textContent = "Новогодняя тема";
+        }
+
+        let savedNy = null;
+        try { savedNy = localStorage.getItem("site-ny"); } catch (e) {}
+        const initialNy = savedNy === null ? DEFAULT_NY : savedNy === "on";
+        applyNy(initialNy);
+
+        button.addEventListener("click", () => {
+            const nextNy = root.getAttribute("data-ny") !== "on";
+            applyNy(nextNy);
+            try { localStorage.setItem("site-ny", nextNy ? "on" : "off"); } catch (e) {}
+            window.dispatchEvent(new CustomEvent("ny-toggle", { detail: { on: nextNy } }));
+        });
+    })();
+
+    // === Фиксированная шапка: тень при прокрутке ===
+    (() => {
+        const header = document.getElementById("site-header");
+        if (!header) return;
+
+        let ticking = false;
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(() => {
+                if (window.scrollY > 8) header.classList.add("is-scrolled");
+                else header.classList.remove("is-scrolled");
+                ticking = false;
+            });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+    })();
+
+    // === Мобильное меню + плавная прокрутка (ИСПРАВЛЕНО: блокировка скролла без прыжка на верх страницы) ===
+    (() => {
+        const toggle = document.querySelector("#menu-toggle");
+        const button = document.querySelector(".menu-button");
+        const nav = document.querySelector(".main-nav");
+        const overlay = document.querySelector("[data-close-menu]");
+        if (!toggle || !button || !nav) return;
+
+        let isLocked = false;
+        let lockedScrollY = 0;
+
+        function lockScroll() {
+            if (isLocked) return;
+            isLocked = true;
+            lockedScrollY = window.scrollY || window.pageYOffset || 0;
+            document.body.style.position = "fixed";
+            document.body.style.top = "-" + lockedScrollY + "px";
+            document.body.style.left = "0";
+            document.body.style.right = "0";
+            document.body.style.width = "100%";
+            document.body.style.overflow = "hidden";
+        }
+
+        function unlockScroll() {
+            if (!isLocked) return;
+            isLocked = false;
+            document.body.style.position = "";
+            document.body.style.top = "";
+            document.body.style.left = "";
+            document.body.style.right = "";
+            document.body.style.width = "";
+            document.body.style.overflow = "";
+            // Мгновенно возвращаем страницу на место, подавляя smooth-прокрутку
+            const html = document.documentElement;
+            const prevBehavior = html.style.scrollBehavior;
+            html.style.scrollBehavior = "auto";
+            window.scrollTo(0, lockedScrollY);
+            html.style.scrollBehavior = prevBehavior;
+        }
+
+        function syncAria() {
+            button.setAttribute("aria-expanded", String(toggle.checked));
+            button.setAttribute("aria-label", toggle.checked ? "Закрыть меню" : "Открыть меню");
+            if (toggle.checked) lockScroll();
+            else unlockScroll();
+        }
+
+        // ВАЖНО: при загрузке страницы ничего не трогаем — только синхронизируем подписи
+        button.setAttribute("aria-expanded", "false");
+        button.setAttribute("aria-label", "Открыть меню");
+
+        toggle.addEventListener("change", syncAria);
+
+        nav.addEventListener("click", (event) => {
+            const link = event.target.closest("a");
+            if (!link) return;
+
+            const href = link.getAttribute("href");
+            if (!href) return;
+
+            if (href.startsWith("#")) {
+                event.preventDefault();
+                const targetId = href.slice(1);
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    toggle.checked = false;
+                    syncAria(); // сначала возвращаем скролл, потом плавно едем к цели
+                    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            } else {
+                toggle.checked = false;
+                syncAria();
+            }
+        });
+
+        if (overlay) {
+            overlay.addEventListener("click", () => {
+                toggle.checked = false;
+                syncAria();
+            });
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && toggle.checked) {
+                toggle.checked = false;
+                syncAria();
+                button.focus();
+            }
+        });
+
+        const mq = window.matchMedia("(min-width: 900px)");
+        const handleMq = (e) => {
+            if (e.matches && toggle.checked) {
+                toggle.checked = false;
+                syncAria();
+            }
+        };
+        if (mq.addEventListener) mq.addEventListener("change", handleMq);
+        else if (mq.addListener) mq.addListener(handleMq);
+    })();
+
+    // === Снег ===
+    (() => {
+        const canvas = document.getElementById("snow-canvas");
+        const cssSnow = document.querySelector(".css-snow");
+        if (!canvas) return;
+
+        const ctx = canvas.getContext("2d", { alpha: true });
+        if (!ctx) {
+            if (cssSnow) cssSnow.style.display = "block";
+            return;
+        }
+
+        let width = 0, height = 0;
+        const MAX_DPR = 1.5;
+        let dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        const FLAKES_COUNT_BASE = isMobile ? 50 : 90;
+
+        let flakes = [];
+        let rafId = null;
+        let running = false;
+        let frames = 0;
+        let canvasAlive = false;
+        let watchdogTimer = null;
+
+        function rand(min, max) { return Math.random() * (max - min) + min; }
+        function isNyOn() { return document.documentElement.getAttribute("data-ny") === "on"; }
+
+        function resize() {
+            width = window.innerWidth || document.documentElement.clientWidth || 320;
+            height = window.innerHeight || document.documentElement.clientHeight || 480;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = width < 600 ? Math.floor(FLAKES_COUNT_BASE * 0.6) : FLAKES_COUNT_BASE;
+            flakes = Array.from({ length: count }, createFlake);
+        }
+
+        function createFlake() {
+            const radius = rand(0.8, 2.6);
+            return {
+                x: rand(0, width),
+                y: rand(-height, height),
+                r: radius,
+                speedY: rand(0.4, 1.6) * (radius / 2),
+                speedX: rand(-0.4, 0.4),
+                drift: rand(0, Math.PI * 2),
+                driftSpeed: rand(0.005, 0.02),
+                driftAmp: rand(0.3, 1.1),
+                opacity: rand(0.4, 0.95)
+            };
+        }
+
+        function draw() {
+            if (!running) return;
+            frames++;
+            if (frames > 3) canvasAlive = true;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (!isNyOn()) {
+                rafId = requestAnimationFrame(draw);
+                return;
+            }
+
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            const flakeColor = "255, 255, 255";
+            const lightColor = "180, 200, 220";
+
+            for (const f of flakes) {
+                f.drift += f.driftSpeed;
+                const x = f.x + Math.sin(f.drift) * f.driftAmp;
+                const color = isDark ? flakeColor : lightColor;
+                ctx.beginPath();
+                ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(" + color + "," + f.opacity + ")";
+                ctx.fill();
+                if (f.r > 1.8) {
+                    ctx.beginPath();
+                    ctx.arc(x, f.y, f.r * 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(" + color + "," + (f.opacity * 0.12) + ")";
+                    ctx.fill();
+                }
+                f.y += f.speedY;
+                f.x += f.speedX;
+                if (f.y - f.r > height) { f.y = -f.r * 2; f.x = rand(0, width); }
+                if (f.x < -10) f.x = width + 10;
+                if (f.x > width + 10) f.x = -10;
+            }
+
+            rafId = requestAnimationFrame(draw);
+        }
+
+        function start() {
+            if (running) return;
+            running = true;
+            rafId = requestAnimationFrame(draw);
+        }
+
+        function stop() {
+            running = false;
+            if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
+            ctx.clearRect(0, 0, width, height);
+        }
+
+        function enableCssFallback() {
+            if (!cssSnow) return;
+            cssSnow.style.display = isNyOn() ? "block" : "none";
+            canvas.style.display = "none";
+        }
+
+        function syncRunning() {
+            const shouldRun = isNyOn() && width > 0 && height > 0;
+            if (shouldRun) {
+                start();
+                clearTimeout(watchdogTimer);
+                let attempts = 0;
+                const tryAgain = () => {
+                    if (!isNyOn()) return;
+                    if (canvasAlive) return;
+                    if (document.hidden) { watchdogTimer = setTimeout(tryAgain, 500); return; }
+                    attempts++;
+                    if (attempts > 5) { enableCssFallback(); return; }
+                    try { stop(); } catch (e) {}
+                    start();
+                    watchdogTimer = setTimeout(tryAgain, 1500);
+                };
+                watchdogTimer = setTimeout(tryAgain, 1500);
+            } else {
+                stop();
+            }
+        }
+
+        window.addEventListener("ny-toggle", () => {
+            canvas.style.display = "";
+            if (cssSnow) cssSnow.style.display = "";
+            canvasAlive = false;
+            frames = 0;
+            syncRunning();
+        });
+
+        document.addEventListener("visibilitychange", syncRunning);
+        window.addEventListener("pageshow", syncRunning);
+        window.addEventListener("focus", syncRunning);
+        window.addEventListener("load", syncRunning);
+
+        const kick = () => {
+            if (isNyOn()) {
+                canvasAlive = false;
+                frames = 0;
+                resize();
+                start();
+            }
+        };
+        window.addEventListener("touchstart", kick, { passive: true, once: true });
+        window.addEventListener("pointerdown", kick, { passive: true, once: true });
+        window.addEventListener("scroll", kick, { passive: true, once: true });
+
+        let resizeTimer = null;
+        function onResize() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+                resize();
+                syncRunning();
+            }, 150);
+        }
+        window.addEventListener("resize", onResize);
+        window.addEventListener("orientationchange", onResize);
+
+        resize();
+        if (document.readyState === "complete") syncRunning();
+        else window.addEventListener("load", () => { resize(); syncRunning(); });
+    })();
+    </script>
+</body>
+</html>

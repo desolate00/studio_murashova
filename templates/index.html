@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Наталия Мурашова{% endblock %}
+
+{% block content %}
+<style>
+    /* Отступ при прокрутке к якорю, чтобы заголовок не прилипал к шапке */
+    .anchor-section {
+        scroll-margin-top: 90px;
+    }
+    @media (max-width: 899px) {
+        .anchor-section {
+            scroll-margin-top: 70px;
+        }
+    }
+</style>
+
+<section class="hero" id="top">
+    <div class="hero-content">
+        <p class="eyebrow">
+            Студия перманентного макияжа Казань · Шумерля
+        </p>
+
+        <h1>Красота, которая остаётся с вами</h1>
+
+        <p class="hero-text">
+            Я — Наталия Мурашова, мастер перманентного макияжа.
+            Помогаю подчеркнуть естественную красоту и каждый день
+            чувствовать себя уверенно.
+        </p>
+
+        <div class="button-row">
+            <a class="button" href="{{ url_for('contacts') }}">Записаться</a>
+            <a class="button button-light" href="{{ url_for('works') }}">
+                Посмотреть работы
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <img
+            src="https://optim.tildacdn.pub/tild3635-6565-4534-a461-366137303235/-/format/webp/IMG_8349.png.webp"
+            alt="Наталия Мурашова — мастер перманентного макияжа"
+        >
+    </div>
+</section>
+
+<section class="anchor-section" id="services">
+    {% include "sections/services.html" %}
+</section>
+
+<section class="anchor-section" id="info">
+    {% include "sections/info.html" %}
+</section>
+
+<section class="anchor-section" id="works">
+    {% include "sections/works.html" %}
+</section>
+
+<section class="anchor-section" id="cosmetics">
+    {% include "sections/cosmetics.html" %}
+</section>
+
+<section class="anchor-section" id="about">
+    {% include "sections/about.html" %}
+</section>
+
+<section class="anchor-section" id="contacts">
+    {% include "sections/contacts.html" %}
+</section>
+
+{% endblock %}
